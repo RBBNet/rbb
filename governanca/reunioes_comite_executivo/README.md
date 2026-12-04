@@ -84,6 +84,14 @@
     
 # Reuniões do Comitê Executivo realizadas
 
+- 12/11/2026
+  - [Ata assinada digitalmente](atas/2026-11-12-RBB-Ata-50-CE-v07-assinada.pdf)
+  - Destaques:
+    - Ajustes no Regulamento: registradas as correções de dois erros materiais da versão aprovada em 08/10 (item 3.22 vazio e remissão ao item 4.1.2 no item 4.1.4), sem alteração do conteúdo; Regulamento consolidado no Anexo IV, assinado junto com a ata
+    - Indicadores de Governança e Operação: em outubro, vermelhos para Serpro (presença no Comitê Técnico e de gestores de incidentes) e IBICT (blocos na mainnet e na testnet); pedido às casas de tempestividade nas votações de reinclusão de validadores; e-mails enviados às casas sinalizadas no 3º trimestre, com acompanhamento dos casos em vermelho pela Coordenação de Evolução
+    - Acompanhamento da Evolução (Coordenação de Evolução): encerradas a iniciativa de LGPD (PUC-Rio), o Block Explorer (Dataprev) e a primeira etapa da análise de risco (RNP); gasonomics dado por ora encerrado com uma regra prática simples, que o BNDES consolidará como diretriz inicial; cinco iniciativas do backlog a direcionar às casas e proposta do BNDES para gestão de problemas na próxima reunião
+    - BlockchainGov 2026: conferência em 16/11 no BNDES (mais de 177 inscrições) e bootcamp em 17 e 18/11 na PUC-Rio (mais de 70), com espaço de fala para 11 das 18 instituições membro e cocriação de soluções para desafios do Comitê Paralímpico Brasileiro e do TCE-SP; pedido às casas para divulgar o convite
+
 - 08/10/2026
   - [Ata assinada digitalmente](atas/2026-10-08-RBB-Ata-49-CE-v05-assinada.pdf)
   - Destaques:
