@@ -81,6 +81,14 @@
   - Rubens José Fileti
   - Juliano Guimarães
 
+**CBCP**
+  - João Batista Carvalho e Silva
+  - Roseane Cavalcante de Freitas Estrela
+
+**BDMG**
+  - Antônio Claret de Oliveira Junior
+  - Estefano Luís de Sá Winter
+
     
 # Reuniões do Comitê Executivo realizadas
 
