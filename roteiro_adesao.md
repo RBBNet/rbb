@@ -4,9 +4,9 @@ Nos procedimentos abaixo, todos os documentos são digitais e suas **assinaturas
 
 ## Novo Acordo de Cooperação
 
-O [Acordo de Cooperação nº D-121.2.0014.22](documentos/ACT%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf), que hoje rege a RBB, termina em **11/04/2027**, sem possibilidade de prorrogação. Em seu lugar, BNDES e TCU celebraram o [Acordo de Cooperação nº D-121.2.0049.26](documentos/ACT%20D-121.2.0049.26%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf), com vigência de 60 meses a partir de **12/04/2027**. O novo Acordo mantém as categorias de partícipes (Patronos, Aderentes Associados e Aderentes Parceiros) e recepciona o Regulamento e as decisões já tomadas pela Governança da RBB (Cláusula Segunda, Parágrafo Sétimo).
+O [Acordo de Cooperação nº D-121.2.0014.22](documentos/ACT%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf), que hoje rege a RBB, termina em **11/04/2027**, sem possibilidade de prorrogação. Em seu lugar, BNDES e TCU celebraram o [Acordo de Cooperação nº D-121.2.0049.26](documentos/Acordo_BNDES_TCU-RBB-D-1212004926-Assinado.pdf), com vigência de 60 meses a partir de **12/04/2027**. O novo Acordo mantém as categorias de partícipes (Patronos, Aderentes Associados e Aderentes Parceiros) e recepciona o Regulamento e as decisões já tomadas pela Governança da RBB (Cláusula Segunda, Parágrafo Sétimo).
 
-Quem quiser participar da RBB a partir de 12/04/2027, inclusive os atuais partícipes, deve assinar o [Termo de Adesão ao novo Acordo](documentos/Modelo%20-%20Termo%20de%20Adesão%20-%20ACT%20D-121.2.0049.26.docx).
+Quem quiser participar da RBB a partir de 12/04/2027, inclusive os atuais partícipes, deve assinar o [Termo de Adesão ao novo Acordo](documentos/Modelo-D-1212004926-TermoAdesao.docx).
 
 ## Partícipes atuais: como permanecer na RBB
 
@@ -18,28 +18,29 @@ A Cláusula Terceira do novo Acordo prevê dois caminhos para os atuais partíci
 Sem adesão antecipada nem manifestação de interesse, a participação termina com o fim do Acordo atual, em 11/04/2027. Se os 90 dias da transição terminarem sem a assinatura do Termo de Adesão, a participação cessa automaticamente, salvo prorrogação excepcional autorizada pela Governança da RBB. Nos dois casos, o retorno à RBB exige nova solicitação de adesão, apreciada pela Governança como a de um novo partícipe.
 
 Os atuais partícipes devem enviar:
-- O [Termo de Adesão](documentos/Modelo%20-%20Termo%20de%20Adesão%20-%20ACT%20D-121.2.0049.26.docx), assinado pelo representante legal e acompanhado dos documentos que comprovem os poderes de quem assina (por exemplo, a ata de eleição da diretoria em exercício ou o ato de nomeação do dirigente). Sobre o seu preenchimento:
+- O [Termo de Adesão](documentos/Modelo-D-1212004926-TermoAdesao.docx), assinado pelo representante legal e acompanhado dos documentos que comprovem os poderes de quem assina (por exemplo, a ata de eleição da diretoria em exercício ou o ato de nomeação do dirigente). Sobre o seu preenchimento:
   - **Não incluir** o trecho "e após a aceitação desta adesão pela GOVERNANÇA DA RBB", que se aplica apenas a novos partícipes.
   - Na adesão antecipada, **incluir** o parágrafo segundo o qual a adesão produz efeitos somente a partir de 12/04/2027. No Termo assinado durante a transição, esse parágrafo não deve ser incluído.
-  - Indicar a categoria (Parceiro ou Associado) e designar os representantes para acompanhar o Acordo, que podem ser os mesmos de hoje.
-- O [Termo de Confidencialidade do novo Acordo](documentos/Modelo%20-%20Termo%20de%20Confidencialidade%20-%20ACT%20D-121.2.0049.26.docx), assinado pelos representantes designados. Ele pode ser apresentado depois do Termo de Adesão.
+  - Indicar a categoria (Parceiro ou Associado).
+- A [Carta de Indicação de Representantes](documentos/Modelo-D-1212004926-CartaIndicacaoRepresentates.docx), assinada pelo representante legal, designando os representantes para acompanhar o Acordo (Cláusula Segunda, inciso X), que podem ser os mesmos de hoje.
+- O [Termo de Confidencialidade do novo Acordo](documentos/Modelo-D-1212004926-TermoConfidencialidade.docx), assinado pelos representantes designados. Ele pode ser apresentado depois do Termo de Adesão.
 
 ## Novos partícipes
 
 > Até 11/04/2027 continua vigente o Acordo nº D-121.2.0014.22. Entidades que precisem participar da RBB antes de 12/04/2027 devem consultar previamente o e-mail rbb@bndes.gov.br.
 
 Os solicitantes à RBB devem:
-- Preencher, assinar e apresentar o [Termo de Adesão](documentos/Modelo%20-%20Termo%20de%20Adesão%20-%20ACT%20D-121.2.0049.26.docx). Sobre o seu preenchimento:
-  - O Termo de Adesão deverá especificar se o novo aderente será um **Partícipe Parceiro** ou um **Partícipe Associado**, conforme detalhado no [Acordo de Cooperação](documentos/ACT%20D-121.2.0049.26%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf), Cláusula Segunda, Parágrafo Primeiro, inciso II.
-  - Preencher a designação de representantes para acompanhar o Acordo, conforme o [Acordo de Cooperação](documentos/ACT%20D-121.2.0049.26%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf), Cláusula Segunda, inciso X.
+- Preencher, assinar e apresentar o [Termo de Adesão](documentos/Modelo-D-1212004926-TermoAdesao.docx). Sobre o seu preenchimento:
+  - O Termo de Adesão deverá especificar se o novo aderente será um **Partícipe Parceiro** ou um **Partícipe Associado**, conforme detalhado no [Acordo de Cooperação](documentos/Acordo_BNDES_TCU-RBB-D-1212004926-Assinado.pdf), Cláusula Segunda, Parágrafo Primeiro, inciso II.
   - Manter o trecho "e após a aceitação desta adesão pela GOVERNANÇA DA RBB". Se o Termo for assinado antes de 12/04/2027, incluir também o parágrafo segundo o qual a adesão produz efeitos somente a partir dessa data.
-- Os representantes indicados no item anterior devem assinar o [Termo de Confidencialidade](documentos/Modelo%20-%20Termo%20de%20Confidencialidade%20-%20ACT%20D-121.2.0049.26.docx).
+- Designar os representantes para acompanhar o Acordo (Cláusula Segunda, inciso X) por meio da [Carta de Indicação de Representantes](documentos/Modelo-D-1212004926-CartaIndicacaoRepresentates.docx), assinada pelo representante legal.
+- Os representantes indicados no item anterior devem assinar o [Termo de Confidencialidade](documentos/Modelo-D-1212004926-TermoConfidencialidade.docx).
   - O Termo de Confidencialidade pode ser apresentado posteriormente à aceitação do novo partícipe.
-- Apresentar e defender a proposta de adesão em reunião do Comitê Executivo, com a presença de pelo menos um dos representantes designados no Termo de Adesão. Na apresentação, a entidade expõe a iniciativa que pretende desenvolver na RBB.
+- Apresentar e defender a proposta de adesão em reunião do Comitê Executivo, com a presença de pelo menos um dos representantes designados na Carta de Indicação. Na apresentação, a entidade expõe a iniciativa que pretende desenvolver na RBB.
 - Entidades nacionais de direito privado sem fins lucrativos ou empresas estatais, federais, estaduais, municipais e distritais devem:
   - Apresentar Estatuto ou Contrato Social, acompanhado dos atos constitutivos e/ou modificativos, oficialmente arquivados e publicados.
   - Ata da Assembleia Geral e, se for o caso, Ata da Reunião do Conselho de Administração em que houver sido eleita a diretoria em exercício, oficialmente arquivadas e publicadas. No caso de não haver diretoria, apresentar a Ata referente ao órgão de administração.
-  - No caso de entidade de direito privado sem fins lucrativos, apresentar uma proposta de iniciativa específica que contribua para a coletividade da RBB e para o interesse público em geral, conforme a Cláusula Segunda, Parágrafo Quarto, inciso II do [Acordo de Cooperação](documentos/ACT%20D-121.2.0049.26%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf).
+  - No caso de entidade de direito privado sem fins lucrativos, apresentar uma proposta de iniciativa específica que contribua para a coletividade da RBB e para o interesse público em geral, conforme a Cláusula Segunda, Parágrafo Quarto, inciso II do [Acordo de Cooperação](documentos/Acordo_BNDES_TCU-RBB-D-1212004926-Assinado.pdf).
   - Quando cabível, preencher [declaração](documentos/Declaração%20-%20Parte%20Relacionada.doc) de que não é Parte Relacionada às Empresas do Sistema BNDES (em observância à Política para Transações com Partes Relacionadas do Sistema BNDES). Ser Parte Relacionada não impede a adesão à RBB.
 - Estados, municípios ou distrito federal ou qualquer órgão ou entidade da administração pública direta federal, estadual, municipal e distrital, autarquias e fundações de direito público federais, estaduais, distritais ou municipais ou órgão ou entidade do poder legislativo ou do poder judiciário devem:
   - Apresentar Decreto ou Ato de criação do órgão/Lei instituidora, além de cópia do Estatuto/Regimento Interno. 
