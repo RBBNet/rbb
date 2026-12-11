@@ -60,7 +60,7 @@
 
 # Indicação de Representante para o Comitê Técnico da RBB
 
-Este é o [modelo de carta](../../documentos/Modelo%20-%20Carta%20Indica%C3%A7%C3%A3o%20Comit%C3%AA%20T%C3%A9cnico.docx) para indicação ao Comitê Técnico da RBB.
+Este é o [modelo de carta](../../documentos/acordo-2022-2027/Modelo%20-%20Carta%20Indica%C3%A7%C3%A3o%20Comit%C3%AA%20T%C3%A9cnico.docx) para indicação ao Comitê Técnico da RBB. A partir de 12/04/2027, use o [modelo do novo Acordo](../../documentos/acordo-2027-2032/Modelo-D-1212004926-CartaIndicacaoComiteTecnico.docx).
 
 # Reuniões do Comitê Técnico realizadas
 

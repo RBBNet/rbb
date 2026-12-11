@@ -4,7 +4,7 @@ Bem vindo à Rede Blockchain Brasil!
 
 A Rede Blockchain Brasil (RBB) é uma rede de instituições, de abrangência nacional, composta de estrutura de governança e infraestrutura tecnológica, que tem o objetivo de facilitar a adoção da tecnologia de blockchain para a implementação de aplicações de interesse público. A criação da rede permitirá a otimização de recursos, redução de custos e remoção de barreiras de entrada para uso da tecnologia e a inovação no setor público.
 
-A RBB foi fundada pelo **Banco Nacional de Desenvolvimento Econômico e Social** (BNDES) e o **Tribunal de Contas da União** (TCU), através de um [Acordo de Cooperação](https://github.com/RBBNet/rbb/blob/master/documentos/ACT%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf), [assinado em 12/04/2022](https://www.in.gov.br/web/dou/-/extrato-do-acordo-de-cooperacao-n-d-121.2.0014.22-393697725). Instituições que desejarem participar da rede deverão [submeter sua solicitação](roteiro_adesao.md) à **Governança da RBB**.
+A RBB foi fundada pelo **Banco Nacional de Desenvolvimento Econômico e Social** (BNDES) e o **Tribunal de Contas da União** (TCU), através de um [Acordo de Cooperação](documentos/acordo-2022-2027/ACT%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf), [assinado em 12/04/2022](https://www.in.gov.br/web/dou/-/extrato-do-acordo-de-cooperacao-n-d-121.2.0014.22-393697725), que vigora até 11/04/2027. A partir de 12/04/2027, a RBB passa a ser regida pelo [Acordo de Cooperação nº D-121.2.0049.26](documentos/acordo-2027-2032/Acordo_BNDES_TCU-RBB-D-1212004926-Assinado.pdf), celebrado entre BNDES e TCU em 08/12/2026. Instituições que desejarem participar da rede deverão [submeter sua solicitação](roteiro_adesao.md) à **Governança da RBB**.
 
 Conheça a RBB em detalhes através [deste white paper](https://portal.tcu.gov.br/publicacoes-institucionais/cartilha-manual-ou-tutorial/rbb-white-paper).
 
@@ -80,7 +80,7 @@ A implantação da RBB está sendo feita de forma gradativa, conforme determinad
 
 Observação: O piloto é uma rede de produção, com a utilização de dados reais, porém com níveis de serviço reduzidos.
 
-O Plano de Trabalho tem previsão de ser executado em 60 meses a partir da assinatura do [Acordo de Cooperação](https://github.com/RBBNet/rbb/blob/master/documentos/ACT%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf) entre BNDES e TCU.
+O Plano de Trabalho tem previsão de ser executado em 60 meses a partir da assinatura do [Acordo de Cooperação](documentos/acordo-2022-2027/ACT%20-%20Documento%20firmado%20entre%20BNDES%20e%20TCU.pdf) entre BNDES e TCU.
 
 Embora a iniciativa da RBB tenha sido oficialmente criada com a assinatura do Acordo em 12/04/2022, uma rede de laboratório e um grupo de debates já existem desde 2021. Várias [iniciativas e discussões técnicas](iniciativas.md) importantes ocorreram nesse período, antecipando discussões e projetos que deverão ser realizados, agora, dentro da estrutura formal. 
 
@@ -109,7 +109,7 @@ A partir da assinatura do Acordo de Cooperação entre o BNDES e o TCU no dia 12
   - Secretaria de Transparência e Controle do Estado do Maranhão
   - TCE-SP
 
-Na terceira reunião da Governança da RBB, já com a participações de TCU, BNDES, Dataprev, CPQD e RNP, foi aprovado o Regulamento da RBB ([link para a ata com o Regulamento](governanca/reunioes_comite_executivo/atas/2023-02-16-RBB-Ata-Reuni%C3%A3o-Comit%C3%AA-Executivo-Assinada.pdf)). O Regulamento dividiu a governança em dois comitês: o Comitê Executivo e o Comitê Técnico, definidos da seguinte forma: 
+Na terceira reunião da Governança da RBB, já com a participações de TCU, BNDES, Dataprev, CPQD e RNP, foi aprovado o Regulamento da RBB ([link para a ata com o Regulamento](governanca/reunioes_comite_executivo/atas/2023-02-16-RBB-Ata-Reuni%C3%A3o-Comit%C3%AA-Executivo-Assinada.pdf)). A versão vigente do Regulamento, atualizada em 08/10/2026, está consolidada no Anexo IV da [ata de 12/11/2026](governanca/reunioes_comite_executivo/atas/2026-11-12-RBB-Ata-50-CE-v07-assinada.pdf). O Regulamento dividiu a governança em dois comitês: o Comitê Executivo e o Comitê Técnico, definidos da seguinte forma: 
 
 - **Comitê Executivo**, que é responsável por:
   - Desenvolver e atualizar o Regulamento da RBB;
@@ -126,7 +126,7 @@ Na terceira reunião da Governança da RBB, já com a participações de TCU, BN
 
 Você pode acompanhar as atas das reuniões e outros detalhes de ambos os comitês: [Comitê Executivo](governanca/reunioes_comite_executivo/README.md) e [Comitê Técnico](governanca/reunioes_comite_tecnico/README.md).
 
-Na reunião do Comitê Executivo do dia 14/12/2003, foi aprovado o Manual de Operações. Este é um documento que define o protocolo necessário entre os Partícipes para viabilizar uma operação da rede de forma conjunta e descentralizada. Segue a ([ata com o Manual de Operações em anexo](governanca/reunioes_comite_executivo/atas/2023-12-14-RBB-Ata-Reuni%C3%A3o-Comit%C3%AA-Executivo_v3_assinada.pdf)).
+Na reunião do Comitê Executivo do dia 14/12/2023, foi aprovado o Manual de Operações. Este é um documento que define o protocolo necessário entre os Partícipes para viabilizar uma operação da rede de forma conjunta e descentralizada. Segue a ([ata com o Manual de Operações em anexo](governanca/reunioes_comite_executivo/atas/2023-12-14-RBB-Ata-Reuni%C3%A3o-Comit%C3%AA-Executivo_v3_assinada.pdf)).
 
 ## Tecnologia
 
@@ -159,7 +159,7 @@ A RBB se baseou no *framework* da [LACChain](https://www.lacchain.net), para def
 
 ## Incidentes
 
-Para a indicação de gestores de incidentes de sua instituição participante, preencha o documento [Gestor de incidentes](documentos/Modelo%20-%20Carta%20Gestor%20de%20Incidentes.docx) e envie para o e-mail [rbb@bndes.gov.br](#).
+Para a indicação de gestores de incidentes de sua instituição participante, preencha o documento [Gestor de incidentes](documentos/acordo-2022-2027/Modelo%20-%20Carta%20Gestor%20de%20Incidentes.docx) (a partir de 12/04/2027, use o [modelo do novo Acordo](documentos/acordo-2027-2032/Modelo-D-1212004926-CartaGestorIncidentes.docx)) e envie para o e-mail [rbb@bndes.gov.br](#).
 
 ## Aviso Legal sobre a participação do Tribunal de Contas da União – TCU
 
