@@ -27,7 +27,7 @@ Quem for designado a partir de 12/04/2027 assina o [Termo de Confidencialidade d
 
 ## Novos partícipes
 
-Até 11/04/2027, a entidade pode aderir ao Acordo atual (item A) ou diretamente ao novo Acordo (item B). Quem aderir ao Acordo atual e quiser continuar na RBB depois de 11/04/2027 deve seguir, em seguida, o caminho dos atuais partícipes descrito acima. A partir de 12/04/2027, só é possível aderir ao novo Acordo.
+Até 11/04/2027, a entidade pode aderir ao Acordo atual (item A) ou diretamente ao novo Acordo (item B). Quem aderir ao Acordo atual e quiser continuar na RBB depois de 11/04/2027 deve, em seguida, seguir o caminho dos atuais partícipes descrito acima. A partir de 12/04/2027, só é possível aderir ao novo Acordo.
 
 ### A. Adesão ao Acordo atual (nº D-121.2.0014.22, até 11/04/2027)
 
