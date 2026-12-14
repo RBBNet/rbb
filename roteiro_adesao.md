@@ -13,7 +13,7 @@ Os modelos de documentos de cada Acordo ficam em pastas separadas, [acordo-2022-
 A Cláusula Terceira do novo Acordo prevê dois caminhos para os atuais partícipes. Em nenhum deles há nova deliberação da Governança ou nova análise de mérito.
 
 1. **Adesão antecipada (recomendada)**: assinar o Termo de Adesão ao novo Acordo até 11/04/2027. A adesão fica formalizada desde logo e produz efeitos a partir de 12/04/2027, sem interrupção da participação na RBB.
-2. **Manifestação de interesse**: enviar para rbb@bndes.gov.br, até 11/04/2027, manifestação formal de interesse em continuar na RBB. O partícipe passa a um regime de transição de até **90 dias contados de 12/04/2027**, no qual já fica sujeito às regras do novo Acordo. O Termo de Adesão deve ser assinado nesse prazo e produz efeitos desde 12/04/2027.
+2. **Manifestação de interesse**: enviar para rbb@bndes.gov.br, até 11/04/2027, manifestação formal de interesse em continuar na RBB. O partícipe passa a um regime de transição de até **90 dias contados de 12/04/2027**, no qual já fica sujeito às regras do novo Acordo. O Termo de Adesão deve ser assinado nesse prazo e produz efeitos desde 12/04/2027. Os detalhes de como deverá se dar essa manifestação ainda não estão especificados. Contatar a equipe de governança no mesmo e-mail para esclarecimentos. 
 
 Sem adesão antecipada nem manifestação de interesse, a participação termina com o fim do Acordo atual, em 11/04/2027. Se os 90 dias da transição terminarem sem a assinatura do Termo de Adesão, a participação cessa automaticamente, salvo prorrogação excepcional autorizada pela Governança da RBB. Nos dois casos, o retorno à RBB exige nova solicitação de adesão, apreciada pela Governança como a de um novo partícipe.
 
