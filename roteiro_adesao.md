@@ -29,6 +29,8 @@ Quem for designado a partir de 12/04/2027 assina o [Termo de Confidencialidade d
 
 Até 11/04/2027, a entidade pode aderir ao Acordo atual (item A) ou diretamente ao novo Acordo (item B). Quem aderir ao Acordo atual e quiser continuar na RBB depois de 11/04/2027 deve, em seguida, seguir o caminho dos atuais partícipes descrito acima. A partir de 12/04/2027, só é possível aderir ao novo Acordo.
 
+Além dos documentos do item escolhido, todo novo partícipe deve cumprir as [exigências comuns aos dois Acordos](#novos-part%C3%ADcipes-exig%C3%AAncias-comuns-aos-dois-acordos), descritas mais abaixo, entre elas a defesa da proposta em reunião do Comitê Executivo.
+
 ### A. Adesão ao Acordo atual (nº D-121.2.0014.22, até 11/04/2027)
 
 Com os modelos da pasta [acordo-2022-2027](documentos/acordo-2022-2027/):
@@ -51,7 +53,9 @@ Com os modelos da pasta [acordo-2027-2032](documentos/acordo-2027-2032/):
   - O Termo de Confidencialidade pode ser apresentado posteriormente à aceitação do novo partícipe.
 - No caso de entidade de direito privado sem fins lucrativos, apresentar uma proposta de iniciativa específica que contribua para a coletividade da RBB e para o interesse público em geral, conforme a Cláusula Segunda, Parágrafo Quarto, inciso II do [Acordo de Cooperação](documentos/acordo-2027-2032/Acordo_BNDES_TCU-RBB-D-1212004926-Assinado.pdf).
 
-### Em ambos os casos
+## Novos partícipes: exigências comuns aos dois Acordos
+
+Valem para todo novo partícipe, tenha ele escolhido o item A ou o item B acima.
 
 - Apresentar e defender a proposta de adesão em reunião do Comitê Executivo, com a presença de pelo menos um dos representantes designados. Na apresentação, a entidade expõe a iniciativa que pretende desenvolver na RBB.
 - Entidades nacionais de direito privado sem fins lucrativos ou empresas estatais, federais, estaduais, municipais e distritais devem:
