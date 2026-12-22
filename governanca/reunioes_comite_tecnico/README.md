@@ -33,8 +33,10 @@
   - Élisson Michael Fernandes Meirelles Araújo
   - [Carta de indicação ao Comitê Técnico](../indicacoes_representantes/2026-11-05-Indicacao-Representantes-PUC.pdf).
 - RNP
-  - Luiz Eduardo Folly de Campos - Titular. 
+  - Luiz Eduardo Folly de Campos - Titular.
+  - Lorena Tavares da Silva de Carvalho - Suplente.
   - [Carta de indicação ao Comitê Técnico](../indicacoes_representantes/2023-01-03-Indica%C3%A7%C3%A3o-Representante-RNP.pdf).
+  - [Carta de indicação de suplente ao Comitê Técnico](../indicacoes_representantes/2026-12-22-Indicacao-Representantes-RNP.pdf).
 - SERPRO
   - Lucas Alberto Souza Santos
   - Thiago de Lima Mariano
