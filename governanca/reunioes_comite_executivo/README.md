@@ -21,7 +21,7 @@
   - Emílio Nakamura 
 
 **CPQD**
-  - Andreza Ferraresso Lona Faro
+  - Ismael Mattos Andrade Ávila
   - Sérgio Ribeiro
 
 **Prodemge**
