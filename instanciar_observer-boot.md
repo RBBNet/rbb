@@ -15,6 +15,8 @@ Este roteiro guia na criação de nós `observer-boots` para o laboratório da R
 
 ### Boot de Observer
 
+Use a versão 1.3.0 ou superior do `start-network`, baixada conforme o [passo 1.2 do roteiro de adição de nós](roteiro_adicao_nos.md#12---download-do-repositório-start-network).
+
 **1.** Crie um nó chamado `observer-boot` com o comando abaixo:
 ```
 ./rbb-cli node create observer-boot
@@ -53,6 +55,7 @@ Aqui temos duas situações para o observer-boot:
 ./rbb-cli config set nodes[\"observer-boot\"].environment.BESU_PERMISSIONS_NODES_CONTRACT_ENABLED=false
 
 ```
+Com essas opções, o `start-network` não carrega o plugin de permissionamento neste nó.
 
 **4.** Habilite o permissionamento **de contas** no modo "local", ou seja, usando um arquivo. 
 ```
@@ -65,15 +68,7 @@ Crie o arquivo `volumes/observer-boot/permissioned-accounts.toml` com o seguinte
 accounts-allowlist=[]
 ```
 
-**5.** Execute o comando abaixo para remover duplicatas de linha do arquivo `docker-compose.yml.hbs`
-```
-sed -i '/BESU_PERMISSIONS_ACCOUNTS_CONTRACT_ENABLED/d' docker-compose.yml.hbs
-sed -i '/BESU_PERMISSIONS_NODES_CONTRACT_ENABLED/d' docker-compose.yml.hbs
-
-```
-
-
-**6.** Em seguida , a partir do nó `observer-boot` execute o comando:
+**5.** Em seguida , a partir do nó `observer-boot` execute o comando:
 ```
 ./rbb-cli config render-templates
 docker-compose up -d
@@ -82,4 +77,4 @@ docker-compose up -d
 e aguarde o container iniciar. 
 
 > [!IMPORTANT]
-> Lembre-se de permissionar o observer-boot recém criado na blockchain. Caso contrário o nó não irá sincronizar os blocos.
+> O observer-boot precisa ser permissionado na blockchain. Caso contrário, o nó não irá sincronizar os blocos. Faça o cadastro **antes** de iniciar o nó e espere pelo menos 10 blocos, cerca de 1 minuto.

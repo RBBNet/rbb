@@ -43,7 +43,7 @@ As instituições participantes da RBB, aderentes ao Acordo de Cooperação, pod
   - Têm os mesmos direitos e deveres dos partícipes aderentes associados;
   - Têm direito a voto de desempate e vetar as propostas apresentadas.
 
-Para acesso e operação da rede, as instituições participantes devem seguir o [roteiro técnico](roteiro_adicao_nos.md) para instalação e configuração de seus nós.
+Para acesso e operação da rede, as instituições participantes devem seguir o [roteiro técnico](roteiro_adicao_nos.md) para instalação e configuração de seus nós. Os nós que ainda estão no Besu 25.5.0 devem seguir o [roteiro de migração para o Besu 26.12.0 com o plugin de permissionamento](roteiro_migracao_besu_plugin.md).
 
 ## Acesso aos Dados pelo Público
 

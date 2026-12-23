@@ -80,6 +80,7 @@ Exemplos:
 Parâmetros comumente utilizados:
 - `nodes.<no>.ports+=[\"<porta_host>:<porta_interna_conteiner>\"]`: Definição da porta pela qual serão feitas chamadas RPC para os nós.
 - `nodes.<no>.address=[\"<ip_externo>:<porta_externa>\"]`: Definição do IP e da porta externos pelos quais serão recebidas chamadas de discovery para os nós.
+- `nodes.<no>.image=\"hyperledger/besu:<versao>\"`: Definição da imagem do Besu usada pelo nó. Prevalece sobre a variável de ambiente `IMAGE_BESU`, que prevalece sobre a versão padrão do `docker-compose.yml.hbs`. Disponível a partir da versão 1.3.0 do `start-network`.
 
 Variáveis comumente utilizadas:
 - `nodes.<no>.environment.BESU_DISCOVERY_ENABLED=<true|false>`: Liga ou desliga a descoberta de nós no Besu.

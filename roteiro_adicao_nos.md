@@ -6,6 +6,8 @@ Este roteiro tem como objetivo a adição de novos nós a uma rede RBB já estab
 - [Roteiro para criação de uma rede](Roteiro_para_a_criacao_de_uma_rede.md)
 - [Roteiro para levantar uma rede de testes (toy)](roteiro_criacao_rede_teste.md)
 
+Para migrar nós já existentes da versão 25.5.0 para a 26.12.0 do Besu, siga o [roteiro de migração](roteiro_migracao_besu_plugin.md).
+
 **Automação com infraestrutura como código**: o repositório [rbb-iac](https://github.com/RBBNet/rbb-iac) automatiza boa parte deste roteiro usando [OpenTofu](https://opentofu.org) (versão open source do Terraform). Este documento descreve os passos manuais e vale para qualquer infraestrutura. O `rbb-iac` cria na nuvem os servidores, as regras de firewall e os nós já configurados, monta a topologia e gera a documentação dos nós para o `nodes.json`. Consulte o repositório para saber os provedores de nuvem e as topologias suportados. Os passos que dependem da rede continuam valendo como descritos aqui: comunicação ao Comitê Técnico, liberação de firewall pelas demais organizações, permissionamento e votação do validador.
 
 
@@ -38,8 +40,8 @@ A seguir são apresentados os valores de referência sugeridos para servidores, 
 
 - Execute os seguintes comandos:
 ```bash
-curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.2.0.tar.gz | tar xz
-mv start-network-1.2.0 start-network
+curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.3.0.tar.gz | tar xz
+mv start-network-1.3.0 start-network
 ```
 
 ### 1.3 - Download do repositório `rbb-monitoracao`
@@ -165,10 +167,12 @@ Para os passos 2.5.x a seguir, considere que todos os comandos são executados d
 
 **Observação**: Para o caso de partícipes associados, o writer é acessível apenas internamente. Portanto, o endereço IP será interno. Para o caso de partícipes parceiros, o writer será acessível externamente. Portanto, o endereço IP será externo.
 
-- Desabilitar a descoberta de nós com o seguinte comando:
+- **Apenas para partícipes associados**, desabilitar a descoberta de nós com o seguinte comando:
 ```bash
-./rbb-cli config set nodes.validator<sequencial>.environment.BESU_DISCOVERY_ENABLED=false
+./rbb-cli config set nodes.writer<sequencial>.environment.BESU_DISCOVERY_ENABLED=false
 ```
+
+**Observação**: No writer de **partícipe parceiro**, a descoberta de nós deve ficar **ligada**, que é o padrão. Esse writer só conhece os boots pela seção `discovery` do `genesis.json` (passo 3.3), que o Besu ignora com a descoberta desligada.
 
 #### 2.5.4 - Novo observer-boot
 
@@ -213,7 +217,9 @@ Para os passos 2.5.x a seguir, considere que todos os comandos são executados d
 accounts-allowlist=[]
 ```
 
-**Observarção**: A intenção desse arquivo é ter uma lista de contas **vazia**, de forma a **não** permitir que conta alguma envie transações. Deve-se lembrar que o observer-boot é o único tipo de nó da RBB com acesso público e que deve ser utilizado **somente para leitura**.
+**Observação**: Com o permissionamento *on chain* de nós desligado, o `start-network` não carrega o plugin de permissionamento neste nó.
+
+**Observação**: A intenção desse arquivo é ter uma lista de contas **vazia**, de forma a **não** permitir que conta alguma envie transações. Deve-se lembrar que o observer-boot é o único tipo de nó da RBB com acesso público e que deve ser utilizado **somente para leitura**.
 
 
 # 3 - Configuração de novo(s) nó(s)
@@ -221,6 +227,8 @@ accounts-allowlist=[]
 As atividades a seguir deverão ser executadas para cada novo nó, de acordo com seu tipo.
 
 Para obter informações sobre outros nós já existentes na rede, necessárias para preenchimento de algumas configurações, consulte o arquivo `nodes.json`, que se encontra em `https://github.com/RBBNet/participantes/blob/main/`**${rede}**`/nodes.json`.
+
+**Observação**: Nos passos em que a lista de boots vai no `genesis.json`, confira se ela contém todos os boots com `deploymentStatus` igual a `deployed` no `nodes.json`. O `genesis.json` publicado pode não trazer a lista ou trazê-la desatualizada.
 
 ## 3.1 Configuração de novo boot
 
@@ -308,17 +316,30 @@ Veja o exemplo abaixo:
 
 # 4 - Início do(s) novo(s) nó(s)
 
-> [!CAUTION]
-> É necessário observar que **não** se deve utilizar a versão mais atualizada do Besu. Devido à [remoção do suporte nativo às funcionalidades de permissionamento *on chain*](https://github.com/hyperledger/besu/pull/8597) desde a [versão 25.6.0](https://github.com/hyperledger/besu/releases/tag/25.6.0), deve-se limitar o uso do Besu à [versão 25.5.0](https://github.com/hyperledger/besu/releases/tag/25.5.0) ou versões anteriores.
-> De forma a garantir essa restrição de uso de versão do Besu, antes da execução de cada nó, configure a seguinte variável de ambiente: `IMAGE_BESU=hyperledger/besu:25.5.0`
-> 
-> Idealmente, **configure essa variável no perfil do usuário que executará o Besu**, de maneira a não ser necessário sua redefinição a cada reinício do Besu.
+> [!IMPORTANT]
+> Antes de iniciar o nó, faça o cadastro dele no permissionamento (passo 8) e **espere pelo menos 10 blocos**, cerca de 1 minuto. Um nó iniciado logo após o cadastro pode ficar sem pares por algum tempo, porque o plugin consulta o contrato em um bloco anterior ao cadastro.
 
-Para cada novo nó:
+Desde a [versão 25.6.0](https://github.com/hyperledger/besu/releases/tag/25.6.0), o Besu não tem mais o permissionamento *on chain* nativo. A RBB usa o [plugin de permissionamento](https://github.com/RBBNet/besu-permissioning-plugin) com o Besu 26.12.0, versão que o `start-network` já define como padrão.
+
+> [!CAUTION]
+> **Não** defina a variável de ambiente `IMAGE_BESU=hyperledger/besu:25.5.0`, que versões anteriores deste roteiro mandavam configurar no perfil do usuário. Se ela existir, retire-a. A versão 25.5.0 não funciona com o plugin.
+
+Para cada novo nó, exceto o observer-boot, baixe o plugin. O script confere o SHA-256 do arquivo:
 ```bash
-export IMAGE_BESU=hyperledger/besu:25.5.0
+./plugins/baixar-plugin.sh
+```
+
+Sem o plugin, o nó não sobe. É proposital, para que ele não funcione sem o permissionamento.
+
+Inicie cada novo nó:
+```bash
 ./rbb-cli config render-templates
 docker-compose up -d
+```
+
+Para usar outra versão do Besu em um nó específico, defina a imagem antes do `render-templates`:
+```bash
+./rbb-cli config set nodes.<no>.image=\"hyperledger/besu:<versao>\"
 ```
 
 Outros comandos úteis:
