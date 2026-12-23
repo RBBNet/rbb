@@ -22,6 +22,15 @@ Este roteiro tem como objetivo levantar uma rede para testes compatível com a R
 
 Daqui para frente, considere que todos os comandos são executados dentro do diretório start-network.
 
+- Baixe o [plugin de permissionamento](https://github.com/RBBNet/besu-permissioning-plugin). Sem ele, os nós não sobem:
+
+  ```bash
+  ./plugins/baixar-plugin.sh
+
+  ```
+
+  O plugin é necessário mesmo que você não implante os *smart contracts* de permissionamento (passo 4).
+
 ### 1.3 - Preparar arquivos
 
 Execute o comando/script abaixo para gerar as chaves públicas e privadas e os endereços dos nós validator, boot e writer. Exemplo:
