@@ -164,7 +164,7 @@ Devem aparecer `Registering On-Chain Permissioning Plugin`, `Besu On-Chain Permi
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":1}' http://localhost:<porta-rpc>
 ```
 
-- Bloco atual. Deve ser maior que o anotado em `../backup-migracao-<no>/bloco-antes.txt` e avançar. Execute mais de uma vez e compare com outro nó da rede:
+- Bloco atual. Não pode ser menor que o anotado em `../backup-migracao-<no>/bloco-antes.txt` e deve avançar. Execute mais de uma vez e compare com outro nó da rede:
 ```bash
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc>
 ```
