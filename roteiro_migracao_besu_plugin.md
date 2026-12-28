@@ -10,6 +10,12 @@ Para criar um nó novo, siga o [roteiro de adição de nós](roteiro_adicao_nos.
 > Este roteiro depende da versão 1.3.0 do `start-network`, que ainda será publicada. O número da versão será confirmado na publicação.
 
 
+## Premissas
+
+- Cada nó tem a **sua própria pasta `start-network`**, como no roteiro de adição de nós. Comandos como `docker-compose down` atuam sobre todos os nós da pasta. Se a sua organização mantém mais de um nó na mesma pasta, traga o caso ao Comitê Técnico antes de começar.
+- Onde este roteiro usa `docker-compose`, pode-se usar `docker compose` (versão 2 do Docker Compose), que é equivalente. Descubra qual dos dois existe no servidor com `docker-compose version` ou `docker compose version`.
+
+
 ## 1 - Planejamento
 
 - Migre **um nó por vez** e só passe ao próximo depois das conferências do passo 4. A rede continua produzindo blocos durante a migração.
@@ -123,6 +129,11 @@ curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","me
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc>
 ```
 
+- Mesma cadeia. Escolha um bloco recente, que os dois nós já tenham, e compare o `hash` e o `stateRoot` com os de outro nó da rede. O número do bloco vai em hexadecimal, como no resultado do comando anterior:
+```bash
+curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_getBlockByNumber","params":["<bloco>",false],"id":1}' http://localhost:<porta-rpc> | jq '.result | {number, hash, stateRoot}'
+```
+
 - Em um **validator**, confira também se ele voltou a propor blocos. O valor de `lastProposedBlockNumber` do seu nó deve avançar:
 ```bash
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"qbft_getSignerMetrics","params":[],"id":1}' http://localhost:<porta-rpc>
@@ -210,4 +221,4 @@ Antes de migrar esse nó de novo, retire a `IMAGE_BESU` do arquivo `.env`. Se ti
 
 ## 8 - Origem deste procedimento
 
-O procedimento foi ensaiado na [bancada de testes do plugin](https://github.com/RBBNet/bancada-plugin-permissionamento), em uma rede sintética com 4 validators, 2 boots, observer-boot, writer de associado e writer de parceiro. O ensaio inclui a convivência entre versões, a volta de um validator, de um writer e do observer-boot à 25.5.0 e os dois primeiros erros do passo 5. A cadeia do ensaio tem poucas centenas de blocos. Os tempos não valem como referência para o Lab ou o Piloto.
+O procedimento foi ensaiado na [bancada de testes do plugin](https://github.com/RBBNet/bancada-plugin-permissionamento), em uma rede sintética que nasce com um validator e chega a 4 por votação, com mais 2 boots, observer-boot, writer de associado e writer de parceiro. O ensaio inclui a convivência entre versões, a volta de um validator, de um writer e do observer-boot à 25.5.0 e os dois primeiros erros do passo 5. A cadeia do ensaio tem poucas centenas de blocos. Os tempos não valem como referência para o Lab ou o Piloto.

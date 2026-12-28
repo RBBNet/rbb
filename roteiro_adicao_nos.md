@@ -44,6 +44,10 @@ curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.3.0.tar.g
 mv start-network-1.3.0 start-network
 ```
 
+**Observação**: Use **uma pasta `start-network` para cada nó**, mesmo que haja mais de um nó no mesmo servidor. O `genesis.json` muda conforme o tipo de nó. Além disso, comandos como `docker-compose down` atuam sobre todos os nós da pasta.
+
+**Observação**: Onde este roteiro usa `docker-compose`, pode-se usar `docker compose` (versão 2 do Docker Compose), que é equivalente.
+
 ### 1.3 - Download do repositório `rbb-monitoracao`
 
 - Execute os seguintes comandos:
