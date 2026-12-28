@@ -46,7 +46,7 @@ cp docker-compose.yml.hbs docker-compose.yml infra.json .env.configs/genesis.jso
 
 - Anote o enode e o bloco atual do nó, para conferir depois da migração:
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode' | tee ../backup-migracao-<no>/enode-antes.txt
+curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode | split("?")[0]' | tee ../backup-migracao-<no>/enode-antes.txt
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result' | tee ../backup-migracao-<no>/bloco-antes.txt
 ```
 
@@ -143,9 +143,9 @@ docker-compose logs <no> | grep -i 'existing database at'
 ```
 Deve aparecer `Existing database at /var/lib/besu`. Se aparecer `No existing database at`, o nó não encontrou o banco e está sincronizando do zero. Pare-o com `docker-compose down` e confira a pasta `volumes/<no>`.
 
-- Enode, que deve ser igual ao anotado no passo 2. O comando não mostra nada se os dois forem iguais:
+- Enode, que deve ser igual ao anotado no passo 2. O comando não mostra nada se os dois forem iguais. Ele ignora o sufixo `?discport=0`, que a versão nova acrescenta quando o *discovery* está desligado:
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode' | diff ../backup-migracao-<no>/enode-antes.txt -
+curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode | split("?")[0]' | diff ../backup-migracao-<no>/enode-antes.txt -
 ```
 
 - Versão do Besu, que deve começar por `besu/v26.12.0`:
