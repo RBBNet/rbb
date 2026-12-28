@@ -40,14 +40,14 @@ docker pull hyperledger/besu:26.12.0
 - Entre no diretório `start-network` do nó e guarde uma cópia da configuração atual:
 ```bash
 cd start-network
-mkdir -p ../backup-migracao
-cp docker-compose.yml.hbs docker-compose.yml infra.json .env.configs/genesis.json .env.configs/log.xml ../backup-migracao/
+mkdir -p ../backup-migracao-<no>
+cp docker-compose.yml.hbs docker-compose.yml infra.json .env.configs/genesis.json .env.configs/log.xml ../backup-migracao-<no>/
 ```
 
 - Anote o enode e o bloco atual do nó, para conferir depois da migração:
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode' | tee ../backup-migracao/enode-antes.txt
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result' | tee ../backup-migracao/bloco-antes.txt
+curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode' | tee ../backup-migracao-<no>/enode-antes.txt
+curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result' | tee ../backup-migracao-<no>/bloco-antes.txt
 ```
 
 - Confira se o banco de dados está na pasta esperada. O comando deve listar o arquivo e a pasta. Se não listar, **não prossiga**: o nó guarda os dados em outro lugar e, depois da migração, começaria a sincronizar do zero.
@@ -63,7 +63,7 @@ df -h ..
 
 - Em um **validator**, ou se o banco for grande, adiante a cópia com o nó no ar, para reduzir o tempo de parada. Avisos de arquivos que sumiram durante a cópia (`file has vanished`) são normais. Esta cópia só serve depois de completada no passo 3, com o nó parado:
 ```bash
-rsync -a --delete volumes/<no>/ ../backup-migracao/volume-<no>/
+rsync -a --delete volumes/<no>/ ../backup-migracao-<no>/volume/
 ```
 
 - Se a sua organização alterou o `docker-compose.yml.hbs` ou o `.env.configs/log.xml`, anote as mudanças. Esses arquivos serão substituídos no passo 3. Prefira refazer as mudanças com `./rbb-cli config set`, que grava no `infra.json` e não se perde nas atualizações.
@@ -100,9 +100,9 @@ docker-compose down
 
 - Copie o banco de dados, com o nó **parado**. O mesmo comando completa a cópia adiantada no passo 2, se ela foi feita:
 ```bash
-rsync -a --delete volumes/<no>/ ../backup-migracao/volume-<no>/
+rsync -a --delete volumes/<no>/ ../backup-migracao-<no>/volume/
 ```
-Se o servidor não tiver o `rsync`, use `cp -a volumes/<no> ../backup-migracao/volume-<no>`. Guarde a cópia até o nó operar alguns dias na versão nova.
+Se o servidor não tiver o `rsync`, use `cp -a volumes/<no> ../backup-migracao-<no>/volume`. Guarde a cópia até o nó operar alguns dias na versão nova.
 
 - Atualize o `start-network`. As chaves, o `infra.json`, o `genesis.json` e a pasta `volumes/` não são alterados:
 ```bash
@@ -145,7 +145,7 @@ Deve aparecer `Existing database at /var/lib/besu`. Se aparecer `No existing dat
 
 - Enode, que deve ser igual ao anotado no passo 2. O comando não mostra nada se os dois forem iguais:
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode' | diff ../backup-migracao/enode-antes.txt -
+curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode' | diff ../backup-migracao-<no>/enode-antes.txt -
 ```
 
 - Versão do Besu, que deve começar por `besu/v26.12.0`:
@@ -164,7 +164,7 @@ Devem aparecer `Registering On-Chain Permissioning Plugin`, `Besu On-Chain Permi
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":1}' http://localhost:<porta-rpc>
 ```
 
-- Bloco atual. Deve ser maior que o anotado em `../backup-migracao/bloco-antes.txt` e avançar. Execute mais de uma vez e compare com outro nó da rede:
+- Bloco atual. Deve ser maior que o anotado em `../backup-migracao-<no>/bloco-antes.txt` e avançar. Execute mais de uma vez e compare com outro nó da rede:
 ```bash
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc>
 ```
@@ -226,7 +226,7 @@ docker-compose run --rm <no> storage revert-code-format
 ```bash
 curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.2.0.tar.gz | tar xz --strip-components=1
 ```
-Se a sua organização tinha alterado o `docker-compose.yml.hbs` ou o `log.xml`, recupere-os de `../backup-migracao/`.
+Se a sua organização tinha alterado o `docker-compose.yml.hbs` ou o `log.xml`, recupere-os de `../backup-migracao-<no>/`.
 
 - Defina a versão antiga em um arquivo `.env`, dentro do diretório `start-network`:
 ```bash
@@ -259,7 +259,7 @@ docker-compose up -d
 **Se o banco não abrir ou estiver danificado**, use a cópia feita no passo 3. Pare o nó com `docker-compose down` e troque a pasta. Com a cópia, não são necessários o `storage revert-code-format` nem a `BESU_VERSION_COMPATIBILITY_PROTECTION=false`. Os demais comandos deste passo continuam valendo:
 ```bash
 mv volumes/<no> ../volume-<no>-com-problema
-cp -a ../backup-migracao/volume-<no> volumes/<no>
+cp -a ../backup-migracao-<no>/volume volumes/<no>
 ```
 O nó volta no bloco em que foi parado e sincroniza os seguintes.
 
@@ -273,7 +273,7 @@ Antes de migrar esse nó de novo, retire a `IMAGE_BESU` do arquivo `.env`. Se ti
 
 ### 8.1 - Nó com `start-network` em que o plugin foi instalado à mão
 
-Siga este roteiro, com três cuidados:
+Siga este roteiro, com estes cuidados:
 
 - No passo 2, veja o que foi definido no `infra.json`:
 ```bash
