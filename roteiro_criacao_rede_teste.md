@@ -22,6 +22,12 @@ Este roteiro tem como objetivo levantar uma rede para testes compatível com a R
 
 Daqui para frente, considere que todos os comandos são executados dentro do diretório start-network.
 
+- Se o arquivo `plugins/baixar-plugin.sh` não existir, a versão 1.3.0 ainda não foi publicada. Nesse caso, execute:
+
+  ```bash
+  git checkout f72fdc9289e4c7f504f490553a41af7a3e34572d
+  ```
+
 - Baixe o [plugin de permissionamento](https://github.com/RBBNet/besu-permissioning-plugin). Sem ele, os nós não sobem:
 
   ```bash

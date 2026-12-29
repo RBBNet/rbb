@@ -38,10 +38,16 @@ A seguir são apresentados os valores de referência sugeridos para servidores, 
 
 ### 1.2 - Download do repositório `start-network`
 
-- Execute os seguintes comandos:
+- Se a versão 1.3.0 já aparece na [lista de versões](https://github.com/RBBNet/start-network/releases), execute:
 ```bash
 curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.3.0.tar.gz | tar xz
 mv start-network-1.3.0 start-network
+```
+
+- Se ainda não aparece, use o conteúdo que será publicado como 1.3.0:
+```bash
+curl -#SL https://github.com/RBBNet/start-network/archive/f72fdc9289e4c7f504f490553a41af7a3e34572d.tar.gz | tar xz
+mv start-network-f72fdc9289e4c7f504f490553a41af7a3e34572d start-network
 ```
 
 **Observação**: Use **uma pasta `start-network` para cada nó**, mesmo que haja mais de um nó no mesmo servidor. O `genesis.json` muda conforme o tipo de nó. Além disso, comandos como `docker-compose down` atuam sobre todos os nós da pasta.

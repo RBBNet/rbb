@@ -95,9 +95,16 @@ rsync -a --delete volumes/<no>/ ../backup-migracao-<no>/volume/
 ```
 Se o servidor não tiver o `rsync`, use `cp -a volumes/<no> ../backup-migracao-<no>/volume`. Guarde a cópia até o nó operar alguns dias na versão nova.
 
-- Atualize o `start-network`. As chaves, o `infra.json`, o `genesis.json` e a pasta `volumes/` não são alterados:
+- Atualize o `start-network`. As chaves, o `infra.json`, o `genesis.json` e a pasta `volumes/` não são alterados. Use **um** dos comandos abaixo:
+
+Se a versão 1.3.0 já aparece na [lista de versões](https://github.com/RBBNet/start-network/releases):
 ```bash
 curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.3.0.tar.gz | tar xz --strip-components=1
+```
+
+Se ainda não aparece, use o conteúdo que será publicado como 1.3.0:
+```bash
+curl -#SL https://github.com/RBBNet/start-network/archive/f72fdc9289e4c7f504f490553a41af7a3e34572d.tar.gz | tar xz --strip-components=1
 ```
 
 - Baixe o plugin. O script confere o SHA-256 do arquivo:
@@ -292,7 +299,7 @@ docker ps --format '{{.Names}} {{.Image}}'
 2. Em seguida, devolva a pasta à versão nova. Sem isso, um nó já migrado que for recriado tentaria voltar à 25.5.0. Se a sua organização tinha alterado o `docker-compose.yml.hbs` ou o `log.xml`, refaça as mudanças, como no passo 3, antes do último comando:
 ```bash
 sed -i '/^IMAGE_BESU=/d' .env
-curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.3.0.tar.gz | tar xz --strip-components=1
+# repita aqui o comando do passo 3 que atualiza o start-network
 ./rbb-cli config render-templates
 ```
 3. **Não** execute `up -d` depois disso. O nó que voltou segue na 25.5.0, inclusive com `docker-compose restart <no>`, até ser recriado pelo nome, o que o migra de novo.
@@ -320,7 +327,7 @@ Os passos 1, 2 e 4 valem com as adaptações do seu ambiente. No lugar do passo 
 - Imagem `hyperledger/besu:26.12.0`.
 - **A mesma pasta de dados de antes**, com o mesmo `BESU_DATA_PATH` (ou `--data-path`), e a mesma chave do nó. Se a pasta mudar, o Besu não acusa erro: cria um banco vazio e sincroniza do zero. Se a chave mudar, o nó deixa de ser reconhecido pelo permissionamento.
 - Cópia da pasta de dados, feita com o nó parado.
-- Exceto no observer-boot, o arquivo [`besu-plugin-permissioning.jar` da versão v1.0.0-rc.2](https://github.com/RBBNet/besu-permissioning-plugin/releases/tag/v1.0.0-rc.2) na pasta `/opt/besu/plugins`, sem outro `.jar` do plugin. O SHA-256 está em [`plugins/baixar-plugin.sh`](https://github.com/RBBNet/start-network/blob/main/plugins/baixar-plugin.sh).
+- Exceto no observer-boot, o arquivo [`besu-plugin-permissioning.jar` da versão v1.0.0-rc.2](https://github.com/RBBNet/besu-permissioning-plugin/releases/tag/v1.0.0-rc.2) na pasta `/opt/besu/plugins`, sem outro `.jar` do plugin. O SHA-256 está em [`plugins/baixar-plugin.sh`](https://github.com/RBBNet/start-network/blob/f72fdc9289e4c7f504f490553a41af7a3e34572d/plugins/baixar-plugin.sh).
 - Exceto no observer-boot, estas variáveis de ambiente:
 ```yml
 BESU_PLUGINS: "PermissioningPlugin"

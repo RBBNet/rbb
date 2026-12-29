@@ -15,7 +15,7 @@ Este roteiro guia na criação de nós `observer-boots` para o laboratório da R
 
 ### Boot de Observer
 
-Use a versão 1.3.0 ou superior do `start-network`, baixada conforme o [passo 1.2 do roteiro de adição de nós](roteiro_adicao_nos.md#12---download-do-repositório-start-network).
+Use o `start-network` baixado conforme o [passo 1.2 do roteiro de adição de nós](roteiro_adicao_nos.md#12---download-do-repositório-start-network).
 
 **1.** Crie um nó chamado `observer-boot` com o comando abaixo:
 ```
