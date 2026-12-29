@@ -6,9 +6,6 @@ Os contratos de permissionamento e os cadastros de nós e contas não mudam. O n
 
 Para criar um nó novo, siga o [roteiro de adição de nós](roteiro_adicao_nos.md).
 
-> [!IMPORTANT]
-> Este roteiro depende da versão 1.3.0 do `start-network`, que ainda será publicada. O número da versão será confirmado na publicação.
-
 
 ## Premissas
 
