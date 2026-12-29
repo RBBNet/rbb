@@ -60,7 +60,7 @@ df -h ..
 rsync -a --delete volumes/<no>/ ../backup-migracao-<no>/volume/
 ```
 
-- Se a sua organização alterou o `docker-compose.yml.hbs` ou o `.env.configs/log.xml`, copie-os para `../backup-migracao-<no>/` e anote as mudanças. Esses arquivos serão substituídos no passo 3. Se não alterou, não precisa copiá-los, pois estão no GitHub. Prefira refazer as mudanças com `./rbb-cli config set`, que grava no `infra.json` e não se perde nas atualizações.
+- Se a sua organização alterou o `docker-compose.yml.hbs` ou o `.env.configs/log.xml`, copie-os para `../backup-migracao-<no>/`. O passo 3 substitui esses arquivos.
 
 - Para **boots** e para writers e observer-boots de **partícipes parceiros**, confira se a lista de boots do `.env.configs/genesis.json` está em dia. Baixe o `nodes.json` de `https://github.com/RBBNet/participantes/blob/main/`**${rede}**`/nodes.json` e execute:
 ```bash
@@ -114,6 +114,8 @@ O único arquivo listado deve ser `plugins/besu-plugin-permissioning.jar`. Se ho
 ```bash
 unset IMAGE_BESU
 ```
+
+- Se você copiou o `docker-compose.yml.hbs` ou o `log.xml` no passo 2, refaça agora as mudanças da sua organização, consultando a cópia. Prefira o `./rbb-cli config set`, que grava no `infra.json` e não se perde nas atualizações. **Não** coloque o `docker-compose.yml.hbs` antigo no lugar do novo, porque ele não tem a configuração do plugin.
 
 - Aplique a configuração e confira a imagem, que deve ser `hyperledger/besu:26.12.0`:
 ```bash
