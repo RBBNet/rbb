@@ -292,7 +292,7 @@ docker ps --format '{{.Names}} {{.Image}}'
 **Passo 7.** Os arquivos da pasta voltam à versão anterior só enquanto o nó com problema é recriado:
 
 1. Siga o passo 7 com os comandos da tabela acima, até conferir que o nó voltou à 25.5.0. Os nós já migrados continuam na 26.12.0.
-2. Em seguida, devolva a pasta à versão nova. Sem isso, um nó já migrado que for recriado tentaria voltar à 25.5.0. Se a sua organização tinha mudanças próprias no `docker-compose.yml.hbs`, refaça-as antes do último comando:
+2. Em seguida, devolva a pasta à versão nova. Sem isso, um nó já migrado que for recriado tentaria voltar à 25.5.0. Se a sua organização tinha alterado o `docker-compose.yml.hbs` ou o `log.xml`, refaça as mudanças, como no passo 3, antes do último comando:
 ```bash
 sed -i '/^IMAGE_BESU=/d' .env
 curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.3.0.tar.gz | tar xz --strip-components=1
