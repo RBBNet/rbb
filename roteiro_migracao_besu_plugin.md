@@ -288,7 +288,7 @@ Use estes comandos no lugar dos que atuam sobre a pasta toda:
 
 **Passo 2.** Copie o `infra.json`, o `genesis.json` e, se for o caso, os arquivos alterados pela sua organização uma vez só, **antes de migrar o primeiro nó**. O enode, o bloco e o banco são de cada nó.
 
-**Passo 3.** No primeiro nó, faça o passo completo. Nos seguintes, apenas pare o nó, copie o banco e inicie o nó, porque o `start-network`, o plugin e a retirada da `IMAGE_BESU` já valem para a pasta. O `docker-compose config` mostra a 26.12.0 para todos os nós, inclusive os que ainda não migraram. A versão em uso por cada um aparece com:
+**Passo 3.** No primeiro nó, faça o passo completo. Nos seguintes, apenas pare o nó, copie o banco, execute `./rbb-cli config render-templates` e inicie o nó, porque o `start-network`, o plugin e a retirada da `IMAGE_BESU` já valem para a pasta. O `docker-compose config` mostra a 26.12.0 para todos os nós, inclusive os que ainda não migraram. A versão em uso por cada um aparece com:
 ```bash
 docker ps --format '{{.Names}} {{.Image}}'
 ```
