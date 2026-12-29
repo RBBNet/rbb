@@ -12,8 +12,8 @@ Para criar um nó novo, siga o [roteiro de adição de nós](roteiro_adicao_nos.
 
 ## Premissas
 
-- Cada nó tem a **sua própria pasta `start-network`**, como no roteiro de adição de nós. Comandos como `docker-compose down` atuam sobre todos os nós da pasta. Se a sua organização mantém mais de um nó na mesma pasta, traga o caso ao Comitê Técnico antes de começar.
-- O nó usa o `start-network` e está na versão 25.5.0. Se o nó já tem o plugin ou não usa o `start-network`, leia antes o [passo 8](#8---nós-que-já-têm-o-plugin-ou-não-usam-o-start-network).
+- Os passos foram escritos para uma pasta `start-network` com **um nó só**. Se a sua pasta tem mais de um nó, use os comandos do [passo 8.1](#81---vários-nós-na-mesma-pasta-start-network). Nesse caso, **não execute `docker-compose down` nem `docker-compose up -d` sem o nome do nó**, porque eles atuam sobre todos os nós da pasta.
+- O nó usa o `start-network` e está na versão 25.5.0. Se o nó já tem o plugin ou não usa o `start-network`, leia antes o [passo 8.2](#82---nó-com-start-network-em-que-o-plugin-foi-instalado-à-mão) ou o [passo 8.3](#83---nó-sem-start-network), conforme o caso.
 - Onde este roteiro usa `docker-compose`, pode-se usar `docker compose` (versão 2 do Docker Compose), que é equivalente. Descubra qual dos dois existe no servidor com `docker-compose version` ou `docker compose version`.
 
 
@@ -37,11 +37,11 @@ Estes passos podem ser feitos com o nó no ar. Nos comandos deste roteiro, `<no>
 docker pull hyperledger/besu:26.12.0
 ```
 
-- Entre no diretório `start-network` do nó e guarde uma cópia da configuração atual:
+- Entre no diretório `start-network` do nó e guarde uma cópia dos arquivos que só existem nele. A pasta criada aqui recebe também as anotações e a cópia do banco:
 ```bash
 cd start-network
 mkdir -p ../backup-migracao-<no>
-cp docker-compose.yml.hbs docker-compose.yml infra.json .env.configs/genesis.json .env.configs/log.xml ../backup-migracao-<no>/
+cp infra.json .env.configs/genesis.json ../backup-migracao-<no>/
 ```
 
 - Anote o enode e o bloco atual do nó, para conferir depois da migração:
@@ -66,7 +66,7 @@ df -h ..
 rsync -a --delete volumes/<no>/ ../backup-migracao-<no>/volume/
 ```
 
-- Se a sua organização alterou o `docker-compose.yml.hbs` ou o `.env.configs/log.xml`, anote as mudanças. Esses arquivos serão substituídos no passo 3. Prefira refazer as mudanças com `./rbb-cli config set`, que grava no `infra.json` e não se perde nas atualizações.
+- Se a sua organização alterou o `docker-compose.yml.hbs` ou o `.env.configs/log.xml`, copie-os para `../backup-migracao-<no>/` e anote as mudanças. Esses arquivos serão substituídos no passo 3. Se não alterou, não precisa copiá-los, pois estão no GitHub. Prefira refazer as mudanças com `./rbb-cli config set`, que grava no `infra.json` e não se perde nas atualizações.
 
 - Para **boots** e para writers e observer-boots de **partícipes parceiros**, confira se a lista de boots do `.env.configs/genesis.json` está em dia. Baixe o `nodes.json` de `https://github.com/RBBNet/participantes/blob/main/`**${rede}**`/nodes.json` e execute:
 ```bash
@@ -269,9 +269,42 @@ Antes de migrar esse nó de novo, retire a `IMAGE_BESU` do arquivo `.env`. Se ti
 ```
 
 
-## 8 - Nós que já têm o plugin ou não usam o `start-network`
+## 8 - Casos particulares
 
-### 8.1 - Nó com `start-network` em que o plugin foi instalado à mão
+### 8.1 - Vários nós na mesma pasta `start-network`
+
+Migre um nó por vez, na ordem do passo 1. Parar ou recriar um nó pelo nome não afeta os outros: cada contêiner continua com a versão e a configuração com que foi criado, mesmo que os arquivos da pasta mudem.
+
+> [!WARNING]
+> Depois que a pasta for atualizada no passo 3, um `docker-compose up -d` sem nome migra de uma vez todos os nós que faltam. Para reiniciar um nó que ainda não foi migrado, use `docker-compose restart <no>`, que não muda a versão.
+
+Use estes comandos no lugar dos que atuam sobre a pasta toda:
+
+| No roteiro | Com vários nós na pasta |
+|---|---|
+| `docker-compose down` | `docker-compose stop <no>` |
+| `docker-compose up -d` | `docker-compose up -d <no>` |
+| "reinicie o nó", no passo 5 | `docker-compose up -d --force-recreate <no>` |
+
+**Passo 2.** Copie o `infra.json`, o `genesis.json` e, se for o caso, os arquivos alterados pela sua organização uma vez só, **antes de migrar o primeiro nó**. O enode, o bloco e o banco são de cada nó.
+
+**Passo 3.** No primeiro nó, faça o passo completo. Nos seguintes, apenas pare o nó, copie o banco e inicie o nó, porque o `start-network`, o plugin e a retirada da `IMAGE_BESU` já valem para a pasta. O `docker-compose config` mostra a 26.12.0 para todos os nós, inclusive os que ainda não migraram. A versão em uso por cada um aparece com:
+```bash
+docker ps --format '{{.Names}} {{.Image}}'
+```
+
+**Passo 7.** Os arquivos da pasta voltam à versão anterior só enquanto o nó com problema é recriado:
+
+1. Siga o passo 7 com os comandos da tabela acima, até conferir que o nó voltou à 25.5.0. Os nós já migrados continuam na 26.12.0.
+2. Em seguida, devolva a pasta à versão nova. Sem isso, um nó já migrado que for recriado tentaria voltar à 25.5.0. Se a sua organização tinha mudanças próprias no `docker-compose.yml.hbs`, refaça-as antes do último comando:
+```bash
+sed -i '/^IMAGE_BESU=/d' .env
+curl -#SL https://github.com/RBBNet/start-network/archive/refs/tags/v1.3.0.tar.gz | tar xz --strip-components=1
+./rbb-cli config render-templates
+```
+3. **Não** execute `up -d` depois disso. O nó que voltou segue na 25.5.0, inclusive com `docker-compose restart <no>`, até ser recriado pelo nome, o que o migra de novo.
+
+### 8.2 - Nó com `start-network` em que o plugin foi instalado à mão
 
 Siga este roteiro, com estes cuidados:
 
@@ -283,11 +316,11 @@ jq '.nodes[] | {image, volumes, environment}' infra.json
 ```bash
 ./rbb-cli config set nodes.<no>.image=\"hyperledger/besu:26.12.0\"
 ```
-- Se houver em `environment` variáveis `BESU_PLUGINS`, `BESU_PERMISSIONS_*` ou `BESU_XBFT_LEGACY_PROTOCOL_ENCODING`, confira os valores com os do passo 8.2.
+- Se houver em `environment` variáveis `BESU_PLUGINS`, `BESU_PERMISSIONS_*` ou `BESU_XBFT_LEGACY_PROTOCOL_ENCODING`, confira os valores com os do passo 8.3.
 
 O passo 7 foi ensaiado para a volta à 25.5.0. Para voltar a outra versão, use a cópia do banco feita no passo 3.
 
-### 8.2 - Nó sem `start-network`
+### 8.3 - Nó sem `start-network`
 
 Os passos 1, 2 e 4 valem com as adaptações do seu ambiente. No lugar do passo 3, garanta o seguinte:
 
@@ -310,4 +343,4 @@ BESU_XBFT_LEGACY_PROTOCOL_ENCODING: "true"
 
 ## 9 - Origem deste procedimento
 
-O procedimento foi ensaiado na [bancada de testes do plugin](https://github.com/RBBNet/bancada-plugin-permissionamento), em uma rede sintética que nasce com um validator e chega a 4 por votação, com mais 2 boots, observer-boot, writer de associado e writer de parceiro. O ensaio inclui a convivência entre versões, a volta de um validator, de um writer e do observer-boot à 25.5.0, a volta de outro validator pela cópia do banco e os dois primeiros erros do passo 5. A volta de uma parada geral foi ensaiada à parte. O passo 8 não foi ensaiado. A cadeia do ensaio tem poucas centenas de blocos. Os tempos não valem como referência para o Lab ou o Piloto.
+O procedimento foi ensaiado na [bancada de testes do plugin](https://github.com/RBBNet/bancada-plugin-permissionamento), em uma rede sintética que nasce com um validator e chega a 4 por votação, com mais 2 boots, observer-boot, writer de associado e writer de parceiro. O ensaio inclui a convivência entre versões, a volta de um validator, de um writer e do observer-boot à 25.5.0, a volta de outro validator pela cópia do banco e os dois primeiros erros do passo 5. A volta de uma parada geral foi ensaiada à parte. Os casos do passo 8 não foram ensaiados. A cadeia do ensaio tem poucas centenas de blocos. Os tempos não valem como referência para o Lab ou o Piloto.
