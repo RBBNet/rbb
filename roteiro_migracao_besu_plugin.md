@@ -37,17 +37,11 @@ Estes passos podem ser feitos com o nó no ar. Nos comandos deste roteiro, `<no>
 docker pull hyperledger/besu:26.12.0
 ```
 
-- Entre no diretório `start-network` do nó e guarde uma cópia dos arquivos que só existem nele. A pasta criada aqui recebe também as anotações e a cópia do banco:
+- Entre no diretório `start-network` do nó e guarde uma cópia dos arquivos que só existem nele. A pasta criada aqui recebe também a cópia do banco:
 ```bash
 cd start-network
 mkdir -p ../backup-migracao-<no>
 cp infra.json .env.configs/genesis.json ../backup-migracao-<no>/
-```
-
-- Anote o enode e o bloco atual do nó, para conferir depois da migração:
-```bash
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode | split("?")[0]' | tee ../backup-migracao-<no>/enode-antes.txt
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result' | tee ../backup-migracao-<no>/bloco-antes.txt
 ```
 
 - Confira se o banco de dados está na pasta esperada. O comando deve listar o arquivo e a pasta. Se não listar, **não prossiga**: o nó guarda os dados em outro lugar e, depois da migração, começaria a sincronizar do zero.
@@ -143,9 +137,9 @@ docker-compose logs <no> | grep -i 'existing database at'
 ```
 Deve aparecer `Existing database at /var/lib/besu`. Se aparecer `No existing database at`, o nó não encontrou o banco e está sincronizando do zero. Pare-o com `docker-compose down` e confira a pasta `volumes/<no>`.
 
-- Enode, que deve ser igual ao anotado no passo 2. O comando não mostra nada se os dois forem iguais. Ele ignora o sufixo `?discport=0`, que a versão nova acrescenta quando o *discovery* está desligado:
+- Chave pública do nó, que deve ser igual ao `pubKey` dele em `https://github.com/RBBNet/participantes/blob/main/`**${rede}**`/nodes.json`:
 ```bash
-curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode | split("?")[0]' | diff ../backup-migracao-<no>/enode-antes.txt -
+curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"admin_nodeInfo","params":[],"id":1}' http://localhost:<porta-rpc> | jq -r '.result.enode | ltrimstr("enode://") | "0x" + split("@")[0]'
 ```
 
 - Versão do Besu, que deve começar por `besu/v26.12.0`:
@@ -164,7 +158,7 @@ Devem aparecer `Registering On-Chain Permissioning Plugin`, `Besu On-Chain Permi
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":1}' http://localhost:<porta-rpc>
 ```
 
-- Bloco atual. Não pode ser menor que o anotado em `../backup-migracao-<no>/bloco-antes.txt` e deve avançar. Execute mais de uma vez e compare com outro nó da rede:
+- Bloco atual. Deve avançar. Execute mais de uma vez e compare com outro nó da rede:
 ```bash
 curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' http://localhost:<porta-rpc>
 ```
@@ -286,7 +280,7 @@ Use estes comandos no lugar dos que atuam sobre a pasta toda:
 | `docker-compose up -d` | `docker-compose up -d <no>` |
 | "reinicie o nó", no passo 5 | `docker-compose up -d --force-recreate <no>` |
 
-**Passo 2.** Copie o `infra.json`, o `genesis.json` e, se for o caso, os arquivos alterados pela sua organização uma vez só, **antes de migrar o primeiro nó**. O enode, o bloco e o banco são de cada nó.
+**Passo 2.** Copie o `infra.json`, o `genesis.json` e, se for o caso, os arquivos alterados pela sua organização uma vez só, **antes de migrar o primeiro nó**. A cópia do banco é de cada nó.
 
 **Passo 3.** No primeiro nó, faça o passo completo. Nos seguintes, apenas pare o nó, copie o banco, execute `./rbb-cli config render-templates` e inicie o nó, porque o `start-network`, o plugin e a retirada da `IMAGE_BESU` já valem para a pasta. O `docker-compose config` mostra a 26.12.0 para todos os nós, inclusive os que ainda não migraram. A versão em uso por cada um aparece com:
 ```bash
