@@ -101,7 +101,9 @@ A partir da assinatura do Acordo de Cooperação entre o BNDES e o TCU no dia 12
   - Serpro
   - SGD
 - Partícipes Aderentes Parceiros:
+  - BDMG
   - CGE-PA
+  - Comitê Brasileiro de Clubes Paralímpicos
   - Comitê Paralímpico Brasileiro
   - FENASBAC
   - Município de Araguaína
