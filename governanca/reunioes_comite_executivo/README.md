@@ -92,6 +92,17 @@
     
 # Reuniões do Comitê Executivo realizadas
 
+- 10/12/2026
+  - [Ata assinada digitalmente](atas/2026-12-10-RBB-Ata-51-CE-v07-assinada.pdf)
+  - Destaques:
+    - Adesões: aprovadas por unanimidade dos votantes presentes as adesões do BDMG (portal de transparência da aplicação de recursos, com a FAPEMIG) e do CBCP (piloto de acompanhamento dos recursos concedidos aos clubes filiados) como Partícipes Aderentes Parceiros; BNDES e CPQD propuseram acompanhamento mais próximo das iniciativas dos Partícipes
+    - Novo Acordo de Cooperação: Acordo nº D-121.2.0049.26 assinado por BNDES e TCU em 08/12/2026, com vigência a partir de 12/04/2027; os atuais Partícipes podem fazer a pré-adesão (recomendada) ou manifestar interesse até 11/04/2027, com transição de até 90 dias
+    - BlockchainGov e Ecossistema: não tratado, pela ausência do Plexos Institute
+    - Criptografia pós-quântica: aprovado por aclamação o plano de implantação do plugin de permissionamento, com o plugin em todos os nós da Testnet até 31/01/2027, testes em fevereiro e início da implantação faseada na Mainnet até o início de março de 2027; o Comitê Técnico planeja testes e faseamento
+    - Gasonomics: aprovado o limite preliminar de 1% do gas da Mainnet por Partícipe por mês, com exceções levadas ao Comitê Técnico e ao Comitê Executivo e relato mensal do consumo no Comitê Técnico; iniciativa encerrada por ora
+    - Indicadores de Governança e Operação: em novembro, vermelhos para IBICT (blocos na Mainnet e na Testnet, com nova infraestrutura em providência), Serpro (gestores de incidentes no Comitê Técnico e blocos na Testnet) e Prodemge (blocos na Mainnet, incidente pontual no feriado); novo indicador de uso de gas
+    - Acompanhamento da Evolução (Coordenação de Evolução): BNDES assume a definição do processo de gestão de problemas a partir de dezembro; relatadas as ações de melhoria de CPQD, IBICT, SGD, RNP e Serpro para os indicadores do 3º trimestre
+
 - 12/11/2026
   - [Ata assinada digitalmente](atas/2026-11-12-RBB-Ata-50-CE-v07-assinada.pdf)
   - Destaques:
